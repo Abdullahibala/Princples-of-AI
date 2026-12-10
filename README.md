@@ -1,26 +1,49 @@
-# Princples-of-AI
-Final Project
-GridWorld: Q-Learning vs SARSA
+# GridWorld: Q-learning vs SARSA
 
-Project Goals
-Implement a minimal but functional GridWorld without external dependencies.
-Train agents using Q-Learning (off-policy) and SARSA (on-policy).
-Track and compare learning curves, convergence speeds, and final policies.
+Final project for Principles of AI (ARI500, Bahçeşehir University). A small GridWorld written
+from scratch with NumPy, and two tabular reinforcement-learning agents trained on it: Q-learning
+(off-policy) and SARSA (on-policy). The script compares their learning curves and prints the
+greedy policy each one learns.
 
-Step 1 — Setup & Imports
-Importing numpy and matplotlib for numerical operations and visualizations.
-Configuring dark-themed plots for a cleaner Kaggle output.
-Setting a random seed for reproducibility across runs.
-Defining the environment grid size and available agent actions.
+## The environment
 
-Step 2 — Building the GridWorld Environment
-Here we define our custom GridWorld — a rectangular grid where an agent navigates from a start position to a goal, avoiding obstacles and traps along the way.
+A 6×6 grid. The agent starts top-left and must reach the goal bottom-right.
 
-Step 3 — Implementing Q-Learning
-In this step, we apply Q-Learning, an off-policy reinforcement learning algorithm, to train our agent in the GridWorld environment.
+```
+A . . . . .      A  start (0,0)        reward per step   -1
+. # . . X .      G  goal  (5,5)        reaching G       +10, episode ends
+. . . # . .      #  wall (blocks moves) stepping on X    -5, episode ends
+. . . # . .      X  trap
+. # . . X .
+. . . . . G
+```
 
-Step 4-Implementing SARSA
-Here we apply SARSA, an on-policy reinforcement learning algorithm. Unlike Q-Learning, SARSA updates its Q-values based on the actual action the agent takes in the next state — not the optimal action in theory.
+## Training
 
-Step 5-Comparing Q-Learning and SARSA
-Now that both agents have trained, it's time to visualize their performance and strategies.
+Both agents use the same settings: 300 episodes, learning rate α = 0.1, discount γ = 0.95,
+ε-greedy exploration with ε = 0.2, seed 42.
+
+## Learned policies
+
+```
+Q-learning          SARSA
+↓ → ↓ → → ↑         ↓ → ↓ ↓ → ↓
+↓ ■ ↓ ← X ↓         ↓ ■ ↓ ← X ↓
+→ → ↓ ■ ↓ ↓         → ↓ ↓ ■ → ↓
+→ → ↓ ■ → ↓         → → ↓ ■ → ↓
+↓ ■ ↓ ↓ X ↓         ↓ ■ ↓ ↓ X ↓
+→ → → → → G         → → → → → G
+```
+
+From the start, both agents go down to the third row, cut across to the middle column,
+drop to the bottom row and run right to the goal. That route threads between the walls and
+never touches either trap. The two policies differ only in a few cells off that route.
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python gridworld_q_learning_sarsa.py
+```
+
+It prints the grid, plots total reward per episode for both agents, and prints both policies.
