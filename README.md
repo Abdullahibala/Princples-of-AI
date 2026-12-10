@@ -47,3 +47,7 @@ python gridworld_q_learning_sarsa.py
 ```
 
 It prints the grid, plots total reward per episode for both agents, and prints both policies.
+
+## License
+
+[MIT License](LICENSE).
